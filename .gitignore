@@ -5,3 +5,5 @@ node-benchmark.csv
 Thumbs.db
 __pycache__/
 node_modules/
+logs/
+last-setup.json

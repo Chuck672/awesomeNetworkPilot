@@ -164,6 +164,10 @@ node --test .\tests\sentinel.check.mjs
 先在客户端里确认订阅/登录有效；节点名称必须与客户端列表完全一致（包括空格）。
 代理服务本身会波动，可以稍后重试，或在 UI 里换一个节点名。
 
+**Setup 失败但看不到日志**
+
+打开 logs\last-setup.json 与 logs\setup.log，里面有最近一次失败原因。
+
 **重启后没有自动运行**
 确认 UI 里“开机自动运行 Setup”为已启用；启动文件夹里应有 `AwesomeNetworkPilot Setup.lnk`。
 如果移动了项目文件夹，需要在 UI 里关闭再打开一次自启开关，让快捷方式指向新路径。

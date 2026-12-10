@@ -107,6 +107,14 @@ try {
   $result.steps = @($steps)
 }
 
+try {
+  $logDir = Join-Path (Get-AnpRoot) 'logs'
+  if (-not (Test-Path -LiteralPath $logDir)) { New-Item -ItemType Directory -Force -Path $logDir | Out-Null }
+  $jsonText = $result | ConvertTo-Json -Depth 8
+  [IO.File]::WriteAllText((Join-Path $logDir 'last-setup.json'), $jsonText, (New-Object Text.UTF8Encoding($false)))
+  $line = '{0} ok={1} node={2} error={3}' -f (Get-Date -Format o), $result.ok, $result.selectedNode, $result.error
+  Add-Content -LiteralPath (Join-Path $logDir 'setup.log') -Value $line -Encoding UTF8
+} catch { }
 if ($Json) {
   $result | ConvertTo-Json -Depth 8
 } else {
