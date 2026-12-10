@@ -1,0 +1,7 @@
+config.json
+node-benchmark.csv
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/

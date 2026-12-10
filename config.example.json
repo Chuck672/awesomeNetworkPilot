@@ -1,0 +1,12 @@
+{
+  "clientExe": "D:\\Program Files\\龙猫云-官方版\\Apex.exe",
+  "proxyHost": "127.0.0.1",
+  "proxyPort": 7890,
+  "preferredNode": "新加坡 01",
+  "fallbackNodes": ["香港 18", "台湾 05", "美国 02"],
+  "testUrl": "https://cp.cloudflare.com/generate_204",
+  "youtubeUrl": "https://www.youtube.com/",
+  "taskName": "AwesomeNetworkPilot Setup",
+  "startupDelaySeconds": 8,
+  "uiPort": 17777
+}

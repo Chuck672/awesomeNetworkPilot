@@ -1,0 +1,15 @@
+AwesomeNetworkPilot
+Copyright (C) 2026 AwesomeNetworkPilot contributors
+
+This project includes a standalone Path Sentinel implementation derived in part
+from ideas and code patterns of CFPilot:
+
+  CFPilot — https://github.com/xmwengxing/CFPilot
+  Copyright (C) CFPilot Contributors
+  Licensed under the GNU Affero General Public License v3.0
+
+The remainder of the project (PowerShell setup library, local UI, Node HTTP
+server, documentation) is released under the same AGPL-3.0 license.
+
+This project is not affiliated with Longmao Cloud (龙猫云), Cloudflare, or the
+CFPilot maintainers. Names are used only to describe interoperability.

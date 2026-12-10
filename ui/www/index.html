@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AwesomeNetworkPilot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">AN</div>
+      <div>
+        <h1>AwesomeNetworkPilot</h1>
+        <p>代理客户端自动 Setup · 节点选择 · 开机自启</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="connState" class="pill">检测中…</span>
+      <button id="refreshBtn" class="btn ghost">刷新</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="status-grid">
+      <article class="card status">
+        <span class="label">客户端进程</span>
+        <strong id="statusClient">—</strong>
+        <small id="statusProxyPort">—</small>
+      </article>
+      <article class="card status">
+        <span class="label">系统代理</span>
+        <strong id="statusSystemProxy">—</strong>
+        <small>Windows Internet Settings</small>
+      </article>
+      <article class="card status">
+        <span class="label">当前节点</span>
+        <strong id="statusNode">—</strong>
+        <small id="statusGroup">—</small>
+      </article>
+      <article class="card status">
+        <span class="label">开机自动 Setup</span>
+        <strong id="statusAutoStart">—</strong>
+        <small id="statusTaskName">—</small>
+      </article>
+    </section>
+
+    <section class="columns">
+      <article class="card">
+        <div class="card-head">
+          <h2>参数配置</h2>
+          <button id="saveBtn" class="btn primary">保存配置</button>
+        </div>
+        <form id="configForm" class="form">
+          <label>客户端路径
+            <input id="clientExe" type="text" spellcheck="false" />
+          </label>
+          <div class="row">
+            <label>代理端口
+              <input id="proxyPort" type="number" min="1" max="65535" />
+            </label>
+            <label>开机延迟（秒）
+              <input id="startupDelay" type="number" min="0" max="120" />
+            </label>
+          </div>
+          <label>首选节点
+            <input id="preferredNode" type="text" list="nodeOptions" />
+            <datalist id="nodeOptions"></datalist>
+          </label>
+          <label>备用节点（逗号分隔）
+            <input id="fallbackNodes" type="text" />
+          </label>
+          <label>启动项名称
+            <input id="taskName" type="text" />
+          </label>
+          <div class="switch-row">
+            <div>
+              <strong>开机自动运行 Setup</strong>
+              <small>写入当前用户启动文件夹，登录后自动启动客户端、选节点、开代理</small>
+            </div>
+            <label class="switch">
+              <input id="autoStartToggle" type="checkbox" />
+              <span></span>
+            </label>
+          </div>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>操作</h2>
+        </div>
+        <div class="actions">
+          <button id="setupBtn" class="btn primary big">立即 Setup</button>
+          <button id="testBtn" class="btn">测试 YouTube</button>
+          <button id="offBtn" class="btn">关闭系统代理</button>
+          <button id="stopBtn" class="btn danger">关闭代理并退出客户端</button>
+        </div>
+        <div id="ytResult" class="result hidden"></div>
+        <div class="hint">
+          Setup 会启动客户端、选择首选节点（失败自动尝试备用节点）、开启系统代理并验证 YouTube。
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>节点</h2>
+        <input id="nodeSearch" class="search" type="search" placeholder="搜索节点…" />
+      </div>
+      <div id="nodeList" class="node-list">
+        <div class="empty">客户端未运行时无法读取节点</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>运行日志</h2>
+        <button id="clearLog" class="btn ghost small">清空</button>
+      </div>
+      <pre id="logBox" class="log"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AwesomeNetworkPilot</span>
+    <span>本地 UI · 127.0.0.1 专用</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
