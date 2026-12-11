@@ -8,5 +8,9 @@
   "youtubeUrl": "https://www.youtube.com/",
   "taskName": "AwesomeNetworkPilot Setup",
   "startupDelaySeconds": 8,
-  "uiPort": 17777
+  "uiPort": 17777,
+  "watchdogIntervalSeconds": 60,
+  "watchdogMinSpeedKbps": 400,
+  "watchdogReselectCooldownSeconds": 180,
+  "watchdogRestartCooldownSeconds": 600
 }

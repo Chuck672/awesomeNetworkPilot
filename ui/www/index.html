@@ -43,6 +43,11 @@
         <strong id="statusAutoStart">—</strong>
         <small id="statusTaskName">—</small>
       </article>
+      <article class="card status">
+        <span class="label">守护进程</span>
+        <strong id="statusWatchdog">—</strong>
+        <small id="statusWatchdogDetail">—</small>
+      </article>
     </section>
 
     <section class="columns">
@@ -93,6 +98,8 @@
         <div class="actions">
           <button id="setupBtn" class="btn primary big">立即 Setup</button>
           <button id="testBtn" class="btn">测试 YouTube</button>
+          <button id="watchdogStartBtn" class="btn">启动守护</button>
+          <button id="watchdogStopBtn" class="btn">停止守护</button>
           <button id="offBtn" class="btn">关闭系统代理</button>
           <button id="stopBtn" class="btn danger">关闭代理并退出客户端</button>
         </div>

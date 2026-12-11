@@ -60,6 +60,7 @@ awesomeNetworkPilot/
 ├─ start-ui.cmd               # 启动本地 UI
 ├─ scripts/
 │  ├─ lib/apex.ps1            # 共享库：配置、客户端、Clash API、系统代理、启动项
+│  ├─ lib/watch.ps1           # 守护进程：测速与心跳
 │  ├─ setup.ps1               # 一键 Setup（供 UI / 启动项调用）
 │  ├─ off.ps1                 # 关闭系统代理（可选退出客户端）
 │  ├─ status.ps1              # 状态 JSON
@@ -69,7 +70,9 @@ awesomeNetworkPilot/
 │  ├─ autostart.ps1           # 开机自启开关 JSON
 │  ├─ sentinel.ps1            # 调用 Path Sentinel
 │  ├─ path-sentinel.ts        # 真连接评分 / 自动选路
-│  └─ at-logon.vbs            # 登录时隐藏运行 setup
+│  ├─ watchdog.ps1            # 守护进程：断线自动修复、降速重选节点、心跳
+│  ├─ watchdog-stop.ps1       # 停止守护进程
+│  └─ at-logon.vbs            # 登录时隐藏启动 watchdog
 ├─ tests/
 │  └─ sentinel.check.mjs      # 6 项纯函数单测
 └─ ui/
@@ -125,6 +128,18 @@ awesomeNetworkPilot/
 | POST | `/api/autostart` | `{"enabled":true/false}` 开关开机自启 |
 
 所有 POST 使用 `Content-Type: application/json`。
+
+## 守护进程（watchdog）
+
+`scripts/watchdog.ps1` 常驻运行，每 `watchdogIntervalSeconds`（默认 60 秒）循环：
+
+1. 客户端没运行就启动；系统代理被关闭就重新打开
+2. 经本地代理实测下载速度
+3. 速度低于 `watchdogMinSpeedKbps` 时，对首选+备用节点逐个实测，选最快的切换
+4. 所有节点都不行时，按冷却时间自动重启客户端
+5. 每次循环写入 `logs/watchdog-heartbeat.json`，动作写 `logs/watchdog.log`
+
+UI 里可以查看心跳状态、启动/停止守护进程；登录时由启动项自动拉起。
 
 ## Path Sentinel
 

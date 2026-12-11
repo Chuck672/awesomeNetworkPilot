@@ -2,5 +2,9 @@
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'lib\apex.ps1')
+. (Join-Path $PSScriptRoot 'lib\watch.ps1')
 $config = Get-AnpConfig $ConfigPath
-Get-AnpStatus $config | ConvertTo-Json -Depth 5
+$status = Get-AnpStatus $config
+$watchdog = Get-AnpWatchdogStatus
+$status | Add-Member -NotePropertyName watchdog -NotePropertyValue $watchdog
+$status | ConvertTo-Json -Depth 6

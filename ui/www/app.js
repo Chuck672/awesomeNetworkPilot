@@ -11,6 +11,10 @@ const els = {
   statusGroup: $('#statusGroup'),
   statusAutoStart: $('#statusAutoStart'),
   statusTaskName: $('#statusTaskName'),
+  statusWatchdog: $('#statusWatchdog'),
+  statusWatchdogDetail: $('#statusWatchdogDetail'),
+  watchdogStartBtn: $('#watchdogStartBtn'),
+  watchdogStopBtn: $('#watchdogStopBtn'),
   clientExe: $('#clientExe'),
   proxyPort: $('#proxyPort'),
   startupDelay: $('#startupDelay'),
@@ -52,7 +56,7 @@ async function api(path, method = 'GET', body) {
 
 function setBusy(value) {
   state.busy = value
-  for (const button of [els.setupBtn, els.testBtn, els.offBtn, els.stopBtn, els.saveBtn, els.refreshBtn]) {
+  for (const button of [els.setupBtn, els.testBtn, els.offBtn, els.stopBtn, els.saveBtn, els.refreshBtn, els.watchdogStartBtn, els.watchdogStopBtn]) {
     button.disabled = value
   }
 }
@@ -72,6 +76,14 @@ function renderStatus(status) {
   setText(els.statusGroup, status.group || '未读取到控制器')
   setText(els.statusAutoStart, status.autoStart ? '已启用' : '未启用', status.autoStart ? 'ok-text' : 'warn-text')
   setText(els.statusTaskName, status.taskName || '—')
+  const wd = status.watchdog
+  if (wd) {
+    setText(els.statusWatchdog, wd.running ? '运行中' : '未运行', wd.running ? 'ok-text' : 'warn-text')
+    setText(els.statusWatchdogDetail, wd.running ? `${wd.node || '—'} · ${wd.speedKbps} kbps · ${wd.lastAction}` : '自动修复断线、重选节点')
+  } else {
+    setText(els.statusWatchdog, '未运行', 'warn-text')
+    setText(els.statusWatchdogDetail, '—')
+  }
   els.autoStartToggle.checked = !!status.autoStart
 
   const healthy = clientOk && status.systemProxy && status.currentNode
@@ -306,6 +318,19 @@ async function toggleAutoStart() {
   }
 }
 
+async function watchdog(action) {
+  setBusy(true)
+  try {
+    const result = await api('/api/watchdog', 'POST', { action })
+    log(action === 'start' ? '守护进程已启动' : `守护进程已停止（${result.stopped ?? 0} 个进程）`, 'ok')
+    await refresh()
+  } catch (error) {
+    log(error.message, 'error')
+  } finally {
+    setBusy(false)
+  }
+}
+
 els.refreshBtn.onclick = () => refresh()
 els.setupBtn.onclick = () => runSetup()
 els.testBtn.onclick = () => testYouTube()
@@ -320,6 +345,8 @@ els.saveBtn.onclick = async () => {
   }
 }
 els.autoStartToggle.onchange = () => toggleAutoStart()
+els.watchdogStartBtn.onclick = () => watchdog('start')
+els.watchdogStopBtn.onclick = () => watchdog('stop')
 els.nodeSearch.oninput = () => renderNodes()
 els.clearLog.onclick = () => { els.logBox.textContent = '' }
 

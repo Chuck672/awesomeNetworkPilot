@@ -149,6 +149,17 @@ const server = http.createServer(async (req, res) => {
     if (route === '/api/setup' && req.method === 'POST') {
       return json(res, 200, await runPowerShell('setup.ps1', ['-Json', '-Quiet', '-ConfigPath', configPath], 180_000))
     }
+    if (route === '/api/watchdog' && req.method === 'POST') {
+      const body = await readBody(req)
+      if (body.action === 'start') {
+        spawn('wscript.exe', [path.join(root, 'scripts', 'at-logon.vbs'), 'now'], { detached: true, stdio: 'ignore', windowsHide: true }).unref()
+        return json(res, 200, { ok: true, started: true })
+      }
+      if (body.action === 'stop') {
+        return json(res, 200, await runPowerShell('watchdog-stop.ps1', [], 30_000))
+      }
+      throw new Error('无效的 action')
+    }
     if (route === '/api/off' && req.method === 'POST') {
       const body = await readBody(req)
       return json(res, 200, await runPowerShell('off.ps1', ['-Json', '-ConfigPath', configPath, ...(body.stopClient ? ['-StopClient'] : [])], 60_000))

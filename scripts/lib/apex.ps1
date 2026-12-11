@@ -25,6 +25,10 @@ function Get-AnpDefaultConfig {
     taskName            = 'AwesomeNetworkPilot Setup'
     startupDelaySeconds = 8
     uiPort              = 17777
+    watchdogIntervalSeconds     = 60
+    watchdogMinSpeedKbps        = 400
+    watchdogReselectCooldownSeconds  = 180
+    watchdogRestartCooldownSeconds   = 600
   }
 }
 
